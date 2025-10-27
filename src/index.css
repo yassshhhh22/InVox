@@ -1,0 +1,35 @@
+:root {
+  --bg-primary: #f8f9fc;
+  --bg-secondary: #e9ecef;
+  --text-primary: #343a40;
+  --text-secondary: #495057;
+  --border-light: #dee2e6;
+  --accent-blue: #007bff;
+  --accent-success: #28a745;
+  --accent-danger: #dc3545;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}

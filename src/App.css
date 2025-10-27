@@ -1,0 +1,199 @@
+/* Add this animation for favicon pulse effect */
+@keyframes favicon-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px rgba(0, 123, 255, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 15px rgba(0, 123, 255, 0.8));
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 8px 30px rgba(0, 123, 255, 0.5);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  background: linear-gradient(135deg, #f8f9fc 0%, #f0f4ff 100%);
+  color: #343a40;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fc 0%, #f0f4ff 100%);
+}
+
+/* Navigation Bar */
+.navbar {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+  border-bottom: 2px solid #e9ecef;
+  box-shadow: 0 8px 24px rgba(0, 123, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.navbar-content {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.navbar-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.35);
+  animation: pulse-glow 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.navbar-icon-wrapper:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 30px rgba(0, 123, 255, 0.5);
+}
+
+.navbar-icon {
+  color: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: slideIn 0.6s ease-out 0.1s both;
+}
+
+.navbar-title {
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: #999;
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.navbar-spacer {
+  flex: 1;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 30px 40px;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar-content {
+    padding: 0 20px;
+  }
+
+  .navbar-icon-wrapper {
+    width: 45px;
+    height: 45px;
+  }
+
+  .navbar-title {
+    font-size: 24px;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .main-content {
+    padding: 15px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-content {
+    height: 70px;
+    padding: 0 16px;
+  }
+
+  .navbar-icon-wrapper {
+    width: 40px;
+    height: 40px;
+  }
+
+  .navbar-title {
+    font-size: 20px;
+  }
+
+  .main-content {
+    padding: 12px 16px;
+  }
+}
